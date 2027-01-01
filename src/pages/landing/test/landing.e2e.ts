@@ -39,6 +39,7 @@ test('bundled assets stay local and build metadata is honest', async ({
   });
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(process.env.PAGES_BASE || '/');
+  await expect(page.locator('footer .build-badge')).toHaveCount(1);
   if (process.env.VITE_BUILD_DATE) {
     await expect(page.locator('time')).toHaveAttribute(
       'datetime',
@@ -55,4 +56,13 @@ test('bundled assets stay local and build metadata is honest', async ({
   await page.waitForLoadState('networkidle');
   expect(errors).toEqual([]);
   expect(external).toEqual([]);
+});
+
+test('shared stack chooser updates its recommendation', async ({ page }) => {
+  await page.goto(process.env.PAGES_BASE || '/');
+  await expect(page.locator('#pick-result')).toHaveText('Astro');
+  await page.getByRole('radio', { name: /App-first/ }).check();
+  await expect(page.locator('#pick-result')).toHaveText('Vue + Vite');
+  await page.getByRole('radio', { name: /Mixed/ }).check();
+  await expect(page.locator('#pick-result')).toHaveText('Astro + Vue');
 });

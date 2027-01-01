@@ -19,6 +19,28 @@
         <component :is="Component" :key="route.path" class="route-page" />
       </RouterView>
     </main>
+    <footer class="site-footer">
+      <span>Vue AI-first Starter · MIT</span>
+      <a href="https://github.com/kostia7alania/vue-ai-first-starter"
+        >Source on GitHub ↗</a
+      >
+      <details class="build-badge">
+        <summary>
+          <UIcon
+            name="i-lucide-calendar-clock"
+            aria-hidden="true"
+            class="size-4"
+          />
+          <template v-if="env.buildDate"
+            >Built
+            <time :datetime="env.buildDate"
+              >{{ env.buildDate.slice(0, 16).replace('T', ' ') }} UTC</time
+            ></template
+          ><template v-else>Local build</template>
+        </summary>
+        <p>Commit {{ env.buildSha || 'local checkout' }}</p>
+      </details>
+    </footer>
   </div>
 </template>
 
@@ -26,6 +48,7 @@
 import { ref, watch } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
 import { env } from '@/shared/config';
+import { UIcon } from '@ui-kit';
 
 const route = useRoute();
 const main = ref<HTMLElement>();
