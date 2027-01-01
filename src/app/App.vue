@@ -6,7 +6,8 @@
         <span>{{ env.appTitle }}</span>
       </RouterLink>
       <nav aria-label="Main navigation">
-        <RouterLink to="/">Workspace</RouterLink>
+        <RouterLink to="/">Home</RouterLink>
+        <RouterLink to="/workspace">Workspace</RouterLink>
         <RouterLink to="/about">About</RouterLink>
       </nav>
     </header>

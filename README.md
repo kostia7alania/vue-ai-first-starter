@@ -4,6 +4,8 @@ A lean Vue/Vite frontend template for developers working with coding agents. It 
 
 **Native TypeScript 7** · **Vue 3** · **Vite 8** · **Nuxt UI 4 (no Nuxt server)** · **FSD Lite** · **pnpm** · **Biome/Steiger** · **Playwright**
 
+[Live demo / landing](https://kostia7alania.github.io/vue-ai-first-starter/)
+
 ## Quick start
 
 Use the repository's **Use this template** button or clone it. Use Node 26 and the pinned pnpm version in `package.json`.
@@ -29,16 +31,41 @@ Give your chosen coding agent a concise outcome and acceptance criteria. It read
 
 ```text
 src/
-  app/              # composition, router, styles
+  app/
+    test/navigation.e2e.ts          # cross-page behavior
   pages/
-    home/           # sample feature: model, tests, UI, public index
-    about/          # second route
+    home/
+      ui/home-page.vue
+      components/task-checklist/   # owned by this page, not a global feature
+        ui/task-checklist.vue
+        test/lib.test.ts
+        test/task-checklist.e2e.ts
+        config.ts
+        lib.ts
+        types.ts
+        index.ts
+      index.ts
+    landing/
+      ui/landing-page.vue
+      test/landing.e2e.ts
+      index.ts
+    about/
+      ui/about-page.vue
+      index.ts
   shared/
-    config/         # typed public app settings
-    ui/             # explicit Nuxt UI imports
+    config/
+    ui/
 ```
 
-The example checklist uses only local state; reload resets it. Replace it with your own vertical slice. No AI key, cloud service, remote API, database, analytics or credentials are required. `VITE_*` is public browser configuration. For deployment serve `dist/` with history fallback to `index.html`.
+The example checklist uses only local state; reload resets it. Replace it with your own vertical slice. No AI key, cloud service, remote API, database, analytics or credentials are required. `VITE_*` is public browser configuration. For deployment serve `dist/` with history fallback to `index.html`. GitHub Pages uses a repository-specific base path and hash routing instead, so direct links and refresh work without server rewrites. The included Pages deployment is limited to this original repository; forks and generated templates keep only the quality checks until configured.
+
+## Which starter?
+
+Use this Vue/Vite starter for SPAs, interactive tools and admin dashboards. Prefer Astro for content-heavy public sites, documentation and landing pages with islands for selective interactivity.
+
+## Page-first FSD Lite
+
+Start with the route. Page-only UI, state, API and rules stay in that page. A substantial local component can own its own `components/<name>/ui/`, `test/` and flat supporting files. Everything has a clear owner; there is no global test directory. Move a module to widgets, features, entities or shared only after a real ownership or reuse boundary appears. See [architecture](docs/architecture.md).
 
 ## Engineering defaults
 

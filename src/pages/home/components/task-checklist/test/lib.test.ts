@@ -1,11 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {
-  filterTasks,
-  initialTasks,
-  summarizeTasks,
-  toggleTask,
-} from './model.ts';
+import { filterTasks, summarizeTasks, toggleTask } from '../lib.ts';
+import { initialTasks } from '../config.ts';
 
 test('filter trims, ignores case, and combines unfinished state', () => {
   assert.deepEqual(

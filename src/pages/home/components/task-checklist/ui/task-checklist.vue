@@ -1,16 +1,5 @@
 <template>
-  <section class="workspace">
-    <header class="page-heading">
-      <div>
-        <p class="eyebrow">DEVELOPMENT WORKSPACE</p>
-        <h1>Start small. Ship with proof.</h1>
-        <p class="muted">
-          An example feature, built with the same boundaries as your next
-          project.
-        </p>
-      </div>
-      <UBadge color="success" variant="soft">Local demo</UBadge>
-    </header>
+  <div class="checklist">
     <UCard class="progress-card">
       <div class="progress-body">
         <div>
@@ -80,18 +69,14 @@
     <p class="muted small">
       This example uses local state only. Reload restores the three seed tasks.
     </p>
-  </section>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { UBadge, UButton, UCard, UInput } from '@ui-kit';
-import {
-  filterTasks,
-  initialTasks,
-  summarizeTasks,
-  toggleTask,
-} from '../model';
+import { UButton, UCard, UInput } from '@ui-kit';
+import { filterTasks, summarizeTasks, toggleTask } from '../lib';
+import { initialTasks } from '../config';
 
 const tasks = ref([...initialTasks]);
 const query = ref('');
@@ -104,3 +89,10 @@ const onToggle = (id: string) => {
   tasks.value = toggleTask(tasks.value, id);
 };
 </script>
+
+<style scoped>
+.checklist {
+  display: grid;
+  gap: 18px;
+}
+</style>

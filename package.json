@@ -15,12 +15,13 @@
     "format": "biome format --write .",
     "lint": "biome ci .",
     "check:fsd": "steiger src",
-    "test": "node --test src/pages/home/*.test.ts",
+    "test": "node --test \"src/**/test/*.test.ts\"",
     "test:e2e": "playwright test",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "check": "pnpm lint && pnpm check:fsd && pnpm typecheck && pnpm typecheck:contract && pnpm test && pnpm build && pnpm check:bundle",
+    "check": "pnpm lint && pnpm check:fsd && pnpm check:layout && pnpm typecheck && pnpm typecheck:contract && pnpm test && pnpm build && pnpm check:bundle",
     "verify": "pnpm check && pnpm test:e2e",
-    "typecheck:contract": "node scripts/check-type-mapper.mjs"
+    "typecheck:contract": "node scripts/check-type-mapper.mjs",
+    "check:layout": "node scripts/check-layout.mjs"
   },
   "dependencies": {
     "@nuxt/ui": "4.13.3",

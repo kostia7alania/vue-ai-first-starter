@@ -1,1 +1,1 @@
-export const homePage = () => import('./ui/HomePage.vue');
+export const homePage = () => import('./ui/home-page.vue');

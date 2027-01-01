@@ -1,1 +1,1 @@
-export const aboutPage = () => import('./AboutPage.vue');
+export const aboutPage = () => import('./ui/about-page.vue');
