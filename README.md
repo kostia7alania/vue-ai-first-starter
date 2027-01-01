@@ -76,3 +76,7 @@ Start with the route. Page-only UI, state, API and rules stay in that page. A su
 - [Rationale and upstream practices](docs/practices.md).
 
 MIT licensed.
+
+## Shared front-end conventions
+
+Tailwind 4 and the same dark semantic palette (`src/shared/styles/theme.css`) across both starters. Vue apps use Nuxt UI; Astro renders static HTML by default. Biome enforces kebab-case source filenames, including component files, and TypeScript enforces consistent import casing. Linux CI remains the final gate. For a case-only rename, use two `git mv` operations via a temporary name. Never force `core.ignoreCase`. Linux CI runs the standard [pre-commit check-case-conflict hook](https://github.com/pre-commit/pre-commit-hooks#check-case-conflict) pinned to 6.0.0 through pipx. It detects collisions in file and folder names independently of import checking. No local Python, pipx or Git hook installation is required for the project. Optional if pipx is already present: `git ls-files -z | xargs -0 pipx run --spec pre-commit-hooks==6.0.0 check-case-conflict`. Use `pnpm lint` before committing; the CI gate cannot be bypassed by skipping local hooks.

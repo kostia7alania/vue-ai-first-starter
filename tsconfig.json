@@ -15,7 +15,8 @@
       "@/*": ["./src/*"],
       "@ui-kit": ["./src/shared/ui/index.ts"],
       "#build/ui/*": ["./node_modules/.nuxt-ui/ui/*"]
-    }
+    },
+    "forceConsistentCasingInFileNames": true
   },
   "include": [
     "src/**/*.ts",
@@ -27,7 +28,9 @@
     {
       "package": "@vue/content-mapper",
       "extensions": [".vue"],
-      "options": { "target": 3.5 }
+      "options": {
+        "target": 3.5
+      }
     }
   ]
 }

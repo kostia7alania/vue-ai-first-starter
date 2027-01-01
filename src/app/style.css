@@ -1,18 +1,10 @@
-@import "tailwindcss";
-@import "@nuxt/ui";
 :root {
   font-family: system-ui, sans-serif;
-  color-scheme: dark;
-  --ui-bg: #101e20;
-  --ui-bg-elevated: #17292a;
-  --ui-border: #304b4c;
-  --ui-text: #ebf4ee;
-  --ui-text-muted: #97b5b2;
 }
 body {
   margin: 0;
-  background: #101e20;
-  color: #ebf4ee;
+  background: var(--ui-bg);
+  color: var(--ui-text);
   min-height: 100vh;
 }
 .shell {
@@ -26,7 +18,7 @@ body {
   justify-content: space-between;
   gap: 14px;
   padding: 20px 0;
-  border-bottom: 1px solid #304b4c;
+  border-bottom: 1px solid var(--ui-border);
   flex-wrap: wrap;
 }
 .brand {
@@ -52,7 +44,7 @@ nav {
 }
 nav a {
   padding: 8px 12px;
-  color: #97b5b2;
+  color: var(--ui-text-muted);
   border-radius: 7px;
 }
 nav a.router-link-active {
@@ -87,7 +79,7 @@ h2 {
   color: #9bc8b9;
 }
 .muted {
-  color: #97b5b2;
+  color: var(--ui-text-muted);
 }
 .small {
   font-size: 12px;
@@ -136,7 +128,7 @@ h2 {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 0;
-  border-top: 1px solid #304b4c;
+  border-top: 1px solid var(--ui-border);
 }
 .task-list li > div {
   display: flex;
@@ -155,7 +147,7 @@ h2 {
 }
 .empty {
   padding: 22px 0;
-  color: #97b5b2;
+  color: var(--ui-text-muted);
 }
 .about-list {
   display: grid;

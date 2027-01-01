@@ -1,3 +1,4 @@
+import '@/shared/styles';
 import './style.css';
 import ui from '@nuxt/ui/vue-plugin';
 import { createApp } from 'vue';
@@ -9,7 +10,7 @@ import {
 import { landingPage } from '@/pages/landing';
 import { homePage } from '@/pages/home';
 import { aboutPage } from '@/pages/about';
-import App from './App.vue';
+import App from './app-shell.vue';
 
 const router = createRouter({
   history:

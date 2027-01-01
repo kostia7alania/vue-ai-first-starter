@@ -22,3 +22,5 @@ Build and verify the smallest complete user-facing change. This file is the repo
 
 - Re-read the diff independently against the spec. Run checks; record exact command outcomes and anything not verified. A green build does not prove browser behavior. Never fabricate evidence or hide failed tests.
 - For nontrivial work use `.agents/skills/verify-change/SKILL.md`; for a second reviewer give the spec, diff and evidence, not the original agent's conclusions. Review against acceptance criteria and risks, then verify real fixes.
+
+- Dark-first presentation: use the shared semantic palette and Tailwind utilities, no forced runtime theme switch. Prefer Nuxt UI for Vue-app controls; keep Astro static and hydrate Vue/Nuxt UI only where real interaction justifies it. Names: kebab-case source filenames, PascalCase component imports/tags, camelCase props, kebab-case template events/slots. Keep filesystem Git case behavior unchanged; rename through an intermediate path when changing only casing.

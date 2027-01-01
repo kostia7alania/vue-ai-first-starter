@@ -12,28 +12,64 @@
       "index.html"
     ]
   },
-  "formatter": { "indentStyle": "space", "indentWidth": 2 },
-  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
   "html": {
     "experimentalFullSupportEnabled": true,
-    "formatter": { "enabled": true },
-    "linter": { "enabled": true }
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": true
+    }
   },
-  "css": { "parser": { "tailwindDirectives": true } },
-  "assist": { "enabled": false },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "assist": {
+    "enabled": false
+  },
   "linter": {
     "rules": {
       "nursery": {
         "noVueVHtml": "error",
         "useVueBlockOrder": {
           "level": "error",
-          "options": { "order": ["template", "script", "style"] }
+          "options": {
+            "order": ["template", "script", "style"]
+          }
+        },
+        "useVueConsistentPropNameCasing": "error",
+        "useVueConsistentEventHyphenation": "error",
+        "useVueSlotNameCasing": {
+          "level": "error",
+          "options": {
+            "casing": "kebab-case"
+          }
         }
       },
       "style": {
         "useConsistentTypeDefinitions": {
           "level": "error",
-          "options": { "style": "type" }
+          "options": {
+            "style": "type"
+          }
+        },
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case"],
+            "requireAscii": true
+          }
         }
       }
     }
