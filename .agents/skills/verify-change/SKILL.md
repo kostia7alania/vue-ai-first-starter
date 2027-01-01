@@ -1,10 +1,10 @@
 ---
 name: verify-change
-description: Validate a nontrivial frontend change or independently review a diff before completion.
+description: Verify a code, UI or release change against acceptance criteria using independent evidence and risk-appropriate tests.
 ---
 
-1. Read the acceptance criteria and the actual diff. Identify likely behavior, data, access, and performance regressions before relying on an implementation summary.
-2. Check relevant model tests and at least one user-visible scenario. Exercise empty/error/loading and keyboard/responsive states when affected.
-3. Run `pnpm check`; for behavior changes, run `pnpm verify` with Chromium installed. Compare the bundle budget. Do not disable checks to obtain green output.
-4. Report concrete findings with source locations and reproduction steps. Separate verified observations from assumptions. A reviewer should be read-only until asked to fix a finding.
-5. Record the exact successful and failed commands; unresolved findings and untested environments remain explicit. Do not claim CI or deployment without checking the actual result.
+1. Identify acceptance IDs, actual diff, ownership and risk. Review data/security/privacy, accessibility, performance and compatibility where relevant. Do not trust an implementation summary alone.
+2. Run relevant unit and browser tests; exercise loading/error/empty/keyboard and representative viewports when relevant. Run pnpm verify for behavior changes, including build, lint/type/architecture checks, bundle budgets and actual browser behavior.
+3. Inspect the real UI screenshots for visible changes. Check base path, links and direct reload on the intended host. No blind baseline updates, disabled gates or invented evidence.
+4. Use an independent reviewer for material changes when possible: send spec, isolated diff and test evidence, not original conclusions. Read findings, resolve real blockers or list what remains. Review lockfile changes and dependency license notices.
+5. Final record: changed scope, exact test commands/outcomes, unverified gaps and rollback if deployed. Do not claim CI or deployment without verifying them. Release only with user/maintainer authorization.

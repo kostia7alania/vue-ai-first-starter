@@ -24,3 +24,12 @@ Build and verify the smallest complete user-facing change. This file is the repo
 - For nontrivial work use `.agents/skills/verify-change/SKILL.md`; for a second reviewer give the spec, diff and evidence, not the original agent's conclusions. Review against acceptance criteria and risks, then verify real fixes.
 
 - Dark-first presentation: use the shared semantic palette and Tailwind utilities, no forced runtime theme switch. Prefer Nuxt UI for Vue-app controls; keep Astro static and hydrate Vue/Nuxt UI only where real interaction justifies it. Names: kebab-case source filenames, PascalCase component imports/tags, camelCase props, kebab-case template events/slots. Keep filesystem Git case behavior unchanged; rename through an intermediate path when changing only casing.
+
+- Motion: use native anchor scrolling and short, restrained transitions (180 ms, opacity/4px movement); never intercept wheel/touch scrolling. Preserve history scroll restoration and keyboard focus. Keep frosted glass limited to navigation and overlays, with opaque/high-contrast fallback. Honor `prefers-reduced-motion` and reduced transparency when supported. No animation library by default.
+
+- VS Code: use the committed workspace Biome formatter, correct workspace TS toolchain and Tailwind CSS entrypoint. Treat CLI/CI as authoritative; never weaken workspace trust or silently enable external extension actions.
+
+## Startup workflow
+
+- For a new project or substantial feature, use `start-project` and `docs/start.md`. For UI use `design-ui` and `docs/design-system.md`. For completion use `verify-change`. Skills are in `.agents/skills/`; only load the applicable skill.
+- Idea = outcome; spec = acceptance; architecture/ADR = decisions; issue or backlog = status; tests/PR = proof. Do not duplicate sources or generate docs for a typo.

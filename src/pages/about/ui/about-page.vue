@@ -17,8 +17,20 @@
         <li>Types, tests and build checked before publication.</li>
       </ul></UCard
     >
+    <UCard>
+      <h2>Help center</h2>
+      <p class="muted mb-4">
+        Keep a content-first knowledge base alongside a stateful product app.
+      </p>
+      <UButton
+        icon="i-lucide-book-open"
+        href="https://kostia7alania.ru/astro-ai-first-starter/guide/"
+        external
+        >Explore the help center</UButton
+      >
+    </UCard>
   </section>
 </template>
 <script setup lang="ts">
-import { UCard } from '@ui-kit';
+import { UButton, UCard } from '@ui-kit';
 </script>

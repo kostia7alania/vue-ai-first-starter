@@ -175,3 +175,38 @@ input:focus-visible {
     flex-shrink: 0;
   }
 }
+
+/* Enter-only animation avoids overlapping route DOM and delayed history scroll. */
+@keyframes route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.route-page {
+  animation: route-enter var(--motion-duration) var(--motion-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-page {
+    animation: none;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 40;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ui-bg-elevated);
+  color: var(--ui-text);
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: none;
+}

@@ -1,0 +1,18 @@
+name: Bug report
+description: Report an observable defect
+title: "[Bug] "
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Steps, environment, expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and supporting evidence
+      description: Redact personal data, secrets and sensitive system details
+    validations:
+      required: true

@@ -1,0 +1,47 @@
+/* Progressive enhancement: never replace the browser's native wheel/touch scrolling. */
+:root {
+  --motion-duration: 180ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --header-offset: 6rem;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+  scrollbar-gutter: stable;
+}
+.glass-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ui-bg);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .glass-nav {
+    background: color-mix(in srgb, var(--ui-bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+  }
+}
+.glass-nav a {
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-duration) var(--motion-ease);
+}
+@media (max-width: 540px) {
+  :root {
+    --header-offset: 9rem;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass-nav {
+    background: var(--ui-bg);
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glass-nav a {
+    transition: none;
+  }
+}

@@ -1,0 +1,22 @@
+name: Feature request
+description: Describe a user outcome and acceptance criteria
+title: "[Feature] "
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: User outcome
+      description: Who needs what, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria / non-goals
+      description: Observable success, important boundaries and verification
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Context or evidence

@@ -9,7 +9,8 @@
       "tsconfig.json",
       "biome.json",
       "steiger.config.js",
-      "index.html"
+      "index.html",
+      ".vscode/**"
     ]
   },
   "formatter": {

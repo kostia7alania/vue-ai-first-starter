@@ -1,6 +1,9 @@
 <template>
   <div class="shell">
-    <header class="topbar">
+    <a class="skip-link" href="#main" @click.prevent="skipToMain"
+      >Skip to content</a
+    >
+    <header class="topbar glass-nav">
       <RouterLink class="brand" to="/">
         <span class="brand-mark" aria-hidden="true">V</span>
         <span>{{ env.appTitle }}</span>
@@ -11,11 +14,28 @@
         <RouterLink to="/about">About</RouterLink>
       </nav>
     </header>
-    <main><RouterView /></main>
+    <main id="main" ref="main" tabindex="-1">
+      <RouterView v-slot="{ Component, route }">
+        <component :is="Component" :key="route.path" class="route-page" />
+      </RouterView>
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router';
+import { ref, watch } from 'vue';
+import { RouterLink, RouterView, useRoute } from 'vue-router';
 import { env } from '@/shared/config';
+
+const route = useRoute();
+const main = ref<HTMLElement>();
+const skipToMain = () => {
+  main.value?.focus({ preventScroll: true });
+  main.value?.scrollIntoView({ block: 'start', behavior: 'instant' });
+};
+watch(
+  () => route.path,
+  () => main.value?.focus({ preventScroll: true }),
+  { flush: 'post' },
+);
 </script>

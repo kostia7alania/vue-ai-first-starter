@@ -6,6 +6,10 @@ A lean Vue/Vite frontend template for developers working with coding agents. It 
 
 [Live demo / landing](https://kostia7alania.github.io/vue-ai-first-starter/)
 
+[![Quality gates](https://github.com/kostia7alania/vue-ai-first-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/kostia7alania/vue-ai-first-starter/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-70e4ae)](LICENSE)
+
+![Live starter preview](docs/preview.png)
+
 ## Quick start
 
 Use the repository's **Use this template** button or clone it. Use Node 26 and the pinned pnpm version in `package.json`.
@@ -57,7 +61,7 @@ src/
     ui/
 ```
 
-The example checklist uses only local state; reload resets it. Replace it with your own vertical slice. No AI key, cloud service, remote API, database, analytics or credentials are required. `VITE_*` is public browser configuration. For deployment serve `dist/` with history fallback to `index.html`. GitHub Pages uses a repository-specific base path and hash routing instead, so direct links and refresh work without server rewrites. The included Pages deployment is limited to this original repository; forks and generated templates keep only the quality checks until configured.
+The example checklist uses only local state; reload resets it. Replace it with your own vertical slice. No AI key, cloud service, remote API, database, analytics or credentials are required. `VITE_*` is public browser configuration. For deployment serve `dist/` with history fallback to `index.html`. GitHub Pages uses a repository-specific base path and hash routing instead, so direct links and refresh work without server rewrites. The included Pages deployment runs for this source repository or a new repository that explicitly sets PUBLISH_PAGES=true. Configure GitHub Pages source to GitHub Actions, project base and optional site origin before opting in.
 
 ## Which starter?
 
@@ -80,3 +84,23 @@ MIT licensed.
 ## Shared front-end conventions
 
 Tailwind 4 and the same dark semantic palette (`src/shared/styles/theme.css`) across both starters. Vue apps use Nuxt UI; Astro renders static HTML by default. Biome enforces kebab-case source filenames, including component files, and TypeScript enforces consistent import casing. Linux CI remains the final gate. For a case-only rename, use two `git mv` operations via a temporary name. Never force `core.ignoreCase`. Linux CI runs the standard [pre-commit check-case-conflict hook](https://github.com/pre-commit/pre-commit-hooks#check-case-conflict) pinned to 6.0.0 through pipx. It detects collisions in file and folder names independently of import checking. No local Python, pipx or Git hook installation is required for the project. Optional if pipx is already present: `git ls-files -z | xargs -0 pipx run --spec pre-commit-hooks==6.0.0 check-case-conflict`. Use `pnpm lint` before committing; the CI gate cannot be bypassed by skipping local hooks.
+
+Dark UI motion is progressive enhancement: native smooth anchor scrolling, subtle sticky glass navigation, short page transitions, no scroll hijacking or animation dependency. Reduced-motion users get instant navigation/scroll behavior. Vue Router restores saved back/forward scroll; Astro uses browser-native same-origin view transitions where supported and standard page navigation otherwise.
+
+## VS Code
+
+Open the repository after the frozen install. Accept the recommended extensions as needed: Biome, Tailwind CSS IntelliSense and Vue Official plus TypeScript Native Preview. Biome owns formatting; no competing ESLint/Prettier or automatic semantic fixes. Tailwind IntelliSense points to the actual CSS entry. Tasks: dev, check (default build), verify (test). Use the workspace native TypeScript 7 toolchain. Editor content mapping may require explicit workspace trust and approval of the installed Vue content mapper; only approve audited plugins and do not bypass workspace trust. The CLI and CI, not editor status, are the source of truth.
+
+## Maintenance and release
+
+GitHub Actions audits both production and development dependencies. Dependabot opens bounded weekly update PRs, grouping routine patches and keeping core toolchain changes independent; review lockfile changes and run the full gates. No automatic merges or deploys from PRs. For a production project, enable a default-branch ruleset requiring reviewed PRs and a successful verify job (choose a deliberate owner recovery policy). This template does not silently change repository protection.
+
+## AI-first workflow
+
+| Start | Build | Verify |
+| --- | --- | --- |
+| [New project](docs/start.md) | [Feature spec](docs/spec-template.md) | [Review skill](.agents/skills/verify-change/SKILL.md) |
+| [Idea canvas](docs/idea.md) | [Design system](docs/design-system.md) | [CI workflow](.github/workflows/ci.yml) |
+| [Backlog / board](docs/backlog.md) | [Architecture decisions](docs/decisions/README.md) | [Contributing](CONTRIBUTING.md) |
+
+Portable skills: [start-project](.agents/skills/start-project/SKILL.md), [design-ui](.agents/skills/design-ui/SKILL.md), [verify-change](.agents/skills/verify-change/SKILL.md). They are loaded on demand; no proprietary AI runtime is required.

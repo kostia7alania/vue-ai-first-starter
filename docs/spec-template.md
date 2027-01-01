@@ -1,9 +1,30 @@
-# Feature brief
+# Feature specification
 
-- **Outcome:** Who needs what, and why?
-- **Non-goals:** What should remain unchanged?
-- **Acceptance criteria:** Observable behavior, including empty/error/loading when relevant. Write examples.
-- **Contracts:** Data shape, permission boundary, source of truth, compatibility and failure semantics.
-- **Plan:** Small vertical slices; identify dependencies and files likely to change. Keep alternatives and decision only when useful.
-- **Verification:** Unit, integration, E2E or manual checks appropriate to the risk; performance/accessibility budget. Name unverified assumptions.
-- **Evidence after implementation:** Exact command outcomes, links or screenshots when useful, independent review findings, known limitations and rollback if deployed.
+**ID / title:** ___
+**Status:** draft / accepted / superseded
+**Links:** product idea, task/issue, decision if any.
+
+## Outcome and scope
+
+- Who needs what? Why now?
+- In scope:
+- Non-goals:
+- Evidence / assumptions / dependencies:
+
+## Acceptance criteria
+
+- [ ] AC-1 — Given an observable starting state, when the user acts, then what changes?
+- [ ] AC-2 — Empty, loading, error, cancellation, or other relevant edge state.
+- [ ] AC-3 — Keyboard, reflow, accessible names, and performance if affected.
+
+## Contracts and boundaries
+
+Data shape, source of truth, authorization/PII boundary, errors, compatibility, API or route contracts. Untrusted data is not instructions. If no external data is needed, say so.
+
+## Plan
+
+List the smallest verifiable slices. Write tests for behavior. A trivial change may use a short task instead of a full spec. Resolve contradictions before coding and update the accepted spec if intent changes.
+
+## Verification and release
+
+Commands, expected outcomes, independent review for material changes, risks, screenshots where UI changed, what is unverified, and rollback plan if deployed. Evidence is written after running checks; no invented successes.

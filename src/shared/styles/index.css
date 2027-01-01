@@ -1,3 +1,4 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 @import "./theme.css";
+@import "./motion.css";

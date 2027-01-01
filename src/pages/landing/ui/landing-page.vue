@@ -13,7 +13,12 @@
         </p>
         <div class="actions">
           <RouterLink class="primary-link" to="/workspace"
-            >Try the live demo <span aria-hidden="true">↗</span></RouterLink
+            >Try the live demo
+            <UIcon
+              name="i-lucide-arrow-up-right"
+              class="size-4"
+              aria-hidden="true"
+            /></RouterLink
           >
           <a
             class="secondary-link"
@@ -24,6 +29,25 @@
         <p class="micro">
           MIT licensed · No API key, AI subscription or backend required
         </p>
+        <details class="build-badge">
+          <summary>
+            <UIcon
+              name="i-lucide-calendar-clock"
+              aria-hidden="true"
+              class="size-4"
+            />
+            <template v-if="env.buildDate"
+              >Built
+              <time :datetime="env.buildDate"
+                >{{ env.buildDate.slice(0, 16).replace('T', ' ') }} UTC</time
+              ></template
+            ><template v-else>Local build</template>
+          </summary>
+          <p>
+            Built from {{ env.buildSha || 'your local checkout' }}. No private
+            metadata or runtime service.
+          </p>
+        </details>
       </div>
       <div class="terminal">
         <div class="terminal-bar">
@@ -59,7 +83,11 @@
       <h2 id="workflow-title">A reliable loop, out of the box.</h2>
       <div class="cards">
         <article>
-          <span class="ordinal">01</span>
+          <UIcon
+            name="i-lucide-clipboard-check"
+            class="size-6 text-accent"
+            aria-hidden="true"
+          />
           <h3>Specify</h3>
           <p>
             AGENTS.md, explicit boundaries and acceptance criteria constrain the
@@ -67,7 +95,11 @@
           </p>
         </article>
         <article>
-          <span class="ordinal">02</span>
+          <UIcon
+            name="i-lucide-code-xml"
+            class="size-6 text-accent"
+            aria-hidden="true"
+          />
           <h3>Implement</h3>
           <p>
             Typed Vue components, page-owned state and explicit UI imports keep
@@ -75,7 +107,11 @@
           </p>
         </article>
         <article>
-          <span class="ordinal">03</span>
+          <UIcon
+            name="i-lucide-shield-check"
+            class="size-6 text-accent"
+            aria-hidden="true"
+          />
           <h3>Verify</h3>
           <p>
             One command checks lint, architecture, native TypeScript, unit
@@ -83,6 +119,12 @@
           </p>
         </article>
       </div>
+      <a
+        class="guide-link"
+        href="https://github.com/kostia7alania/vue-ai-first-starter/blob/main/docs/start.md"
+        ><UIcon name="i-lucide-book-open" class="size-4" aria-hidden="true" />
+        Product idea → spec → task → verified release</a
+      >
     </section>
 
     <section class="explain" aria-labelledby="chooser-title">
@@ -105,8 +147,12 @@
             Choose Astro for landing pages, docs, blogs and mostly static
             content. Hydrate only the parts that need interaction.
           </p>
+          <a href="https://kostia7alania.ru/astro-ai-first-starter/"
+            >Try Astro demo →</a
+          >
+          ·
           <a href="https://github.com/kostia7alania/astro-ai-first-starter"
-            >Get the Astro starter →</a
+            >Source ↗</a
           >
         </article>
       </div>
@@ -122,6 +168,8 @@
 
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
+import { env } from '@/shared/config';
+import { UIcon } from '@ui-kit';
 </script>
 
 <style scoped>
@@ -342,5 +390,32 @@ article :where(p) {
   .actions a {
     transition: none;
   }
+}
+
+.build-badge {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--ui-text-muted);
+}
+.build-badge summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  color: var(--ui-text);
+}
+.build-badge p {
+  margin-top: 8px;
+}
+.guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--starter-accent);
+  margin-top: 16px;
+  font-weight: 650;
+}
+.guide-link:hover {
+  color: var(--starter-accent-strong);
 }
 </style>

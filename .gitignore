@@ -10,3 +10,9 @@ test-results/
 .DS_Store
 
 .native-typecheck-probe-*/
+
+# Versioned agent skills; ignore other local agent state.
+!.agents/
+.agents/*
+!.agents/skills/
+!.agents/skills/**
