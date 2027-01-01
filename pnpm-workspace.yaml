@@ -1,0 +1,7 @@
+# Keep dependency scripts denied unless explicitly reviewed.
+allowBuilds:
+  vue-demi: false
+  vue-router: false
+  skills: false
+minimumReleaseAge: 1440
+blockExoticSubdeps: true

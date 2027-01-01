@@ -1,0 +1,43 @@
+{
+  "name": "vue-ai-first-starter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=26.2.0 <27"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit --runExternalCode",
+    "format": "biome format --write .",
+    "lint": "biome ci .",
+    "check:fsd": "steiger src",
+    "test": "node --test src/pages/home/*.test.ts",
+    "test:e2e": "playwright test",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "check": "pnpm lint && pnpm check:fsd && pnpm typecheck && pnpm typecheck:contract && pnpm test && pnpm build && pnpm check:bundle",
+    "verify": "pnpm check && pnpm test:e2e",
+    "typecheck:contract": "node scripts/check-type-mapper.mjs"
+  },
+  "dependencies": {
+    "@nuxt/ui": "4.13.3",
+    "tailwindcss": "4.3.5",
+    "vue": "3.5.48",
+    "vue-router": "5.7.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@feature-sliced/steiger-plugin": "0.10.0",
+    "@iconify-json/lucide": "1.2.171",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@vitejs/plugin-vue": "6.1.2",
+    "@vue/content-mapper": "4.0.0-alpha.13",
+    "steiger": "0.11.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
