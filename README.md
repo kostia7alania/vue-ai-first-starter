@@ -61,7 +61,7 @@ The example checklist uses only local state; reload resets it. Replace it with y
 
 ## Which starter?
 
-Use this Vue/Vite starter for SPAs, interactive tools and admin dashboards. Prefer Astro for content-heavy public sites, documentation and landing pages with islands for selective interactivity.
+Use this Vue/Vite starter for SPAs, interactive tools and admin dashboards. Prefer the [Astro AI-first starter](https://github.com/kostia7alania/astro-ai-first-starter) for content-heavy public sites, documentation and landing pages with islands for selective interactivity. Start with Astro and Vue islands if only a calculator, search, or a form needs client interactivity. For a substantial stateful app plus a public marketing site, keep Astro for the public site and Vue/Vite for the app; use a shared workspace only when there is genuine shared code to maintain.
 
 ## Page-first FSD Lite
 

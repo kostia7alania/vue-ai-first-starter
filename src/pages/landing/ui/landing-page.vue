@@ -105,7 +105,9 @@
             Choose Astro for landing pages, docs, blogs and mostly static
             content. Hydrate only the parts that need interaction.
           </p>
-          <a href="https://astro.build/">Explore Astro →</a>
+          <a href="https://github.com/kostia7alania/astro-ai-first-starter"
+            >Get the Astro starter →</a
+          >
         </article>
       </div>
     </section>
